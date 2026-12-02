@@ -1,0 +1,21 @@
+.login-box {
+  max-width: 22rem;
+  margin: 3rem auto;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+input, button {
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+}
+.error {
+  color: #b00020;
+  font-weight: 600;
+}
+.hint {
+  color: #555;
+  font-size: 0.85rem;
+}

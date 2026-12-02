@@ -1,0 +1,12 @@
+<section class="login-box">
+  <h2>Sign in</h2>
+  <form (ngSubmit)="submit()">
+    <input name="username" [(ngModel)]="username" placeholder="Username" required />
+    <input name="password" type="password" [(ngModel)]="password" placeholder="Password" required />
+    <button type="submit" [disabled]="!username().trim() || !password()">Log in</button>
+  </form>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  <p class="hint">Demo accounts: <code>admin / admin123</code> or <code>user / user123</code></p>
+</section>
