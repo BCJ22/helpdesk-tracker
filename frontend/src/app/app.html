@@ -1,4 +1,12 @@
 <main>
- <h1>{{ title }}</h1>
- <app-ticket-list />
+  <header class="topbar">
+    <h1>{{ title }}</h1>
+    @if (auth.currentUser(); as u) {
+      <div class="user-bar">
+        <span>{{ u.username }} ({{ u.role }})</span>
+        <button type="button" (click)="auth.logout()">Log out</button>
+      </div>
+    }
+  </header>
+  <router-outlet />
 </main>
