@@ -22,6 +22,12 @@ class TicketControllerTest {
     private MockMvc mockMvc;
 
     @Test
+    void rejectsUnauthenticatedRequest() throws Exception {
+        mockMvc.perform(get("/api/tickets"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     @WithMockUser(roles = "USER")
     void createsAndListsTicketsForAuthenticatedUser() throws Exception {
         String body = "{\"title\":\"Printer offline\",\"priority\":\"HIGH\"}";
@@ -40,6 +46,13 @@ class TicketControllerTest {
     @Test
     @WithMockUser(roles = "USER")
     void userCannotDeleteTicket() throws Exception {
+        mockMvc.perform(delete("/api/tickets/1"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "TECHNICIAN")
+    void technicianCannotDeleteTicket() throws Exception {
         mockMvc.perform(delete("/api/tickets/1"))
                 .andExpect(status().isForbidden());
     }
